@@ -31,7 +31,7 @@ public class ProductController {
         ServiceInstance instances = discoveryClient.getInstances("order-service").getFirst();
         log.info("instances.getInstanceId(), {}", instances.getInstanceId());
         return restClient.get()
-                .uri(instances.getUri()+"/api/v1/order/hello")
+                .uri(instances.getUri()+"/api/v1/orderhello")
                 .retrieve()
                 .body(String.class);
     }
